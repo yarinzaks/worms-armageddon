@@ -116,6 +116,7 @@ select{font:inherit;font-weight:600;padding:5px 8px;border-radius:8px;border:1px
       <div class="row"><span>יצורים בקבוצה</span><select id="ucount"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div>
       <div class="row"><span>חיים</span><select id="uhp"><option>100</option><option>150</option><option>200</option></select></div>
       <div class="row"><span>זמן תור</span><select id="utime"><option>30</option><option selected>45</option><option>60</option></select></div>
+      <div class="row"><span>תחמושת</span><select id="uammo"><option value="inf">ללא הגבלה</option><option value="lim">מוגבלת</option></select></div>
     </div></div>
     <button class="go" id="start">התחל</button>
   </div>
@@ -273,7 +274,7 @@ function carve(x,y,r){
 }
 
 /* ====== game state ====== */
-let teams=[],units=[],projs=[],parts=[],floats=[],crates=[],beams=[],graves=[],mines=[],flashA=0,windOff=0,fuseSec=3,HP0=100,TURN=45,mapKind='rand';
+let teams=[],units=[],projs=[],parts=[],floats=[],crates=[],beams=[],graves=[],mines=[],flashA=0,windOff=0,fuseSec=3,HP0=100,TURN=45,AMMO_INF=true,mapKind='rand';
 let cur=null,phase='menu',timer=0,wind=0,turnNo=0,ti=-1,fired=false,shots=0,lockW=false,quiet=0;
 let waterY=H-40,waterT=H-40,frame=0;
 const aim={active:false,angle:-.8,power:.5,elev:.7,kb:false,charging:false};
@@ -288,7 +289,7 @@ function newGame(cfg,count){
   genTerrain();teams=[];units=[];projs=[];parts=[];floats=[];crates=[];beams=[];graves=[];mines=[];
   waterY=waterT=H-40;turnNo=0;ti=-1;
   cfg.forEach((m,i)=>{if(m==='off')return;const T=TEAMS[i];
-    const t={n:T.n,c:T.c,d:T.d,cpu:m==='cpu',units:[],ui:-1,w:0,ammo:WPN.map(w=>w.ammo),max:count*HP0};
+    const t={n:T.n,c:T.c,d:T.d,cpu:m==='cpu',units:[],ui:-1,w:0,ammo:WPN.map(w=>AMMO_INF?Infinity:w.ammo),max:count*HP0};
     for(let k=0;k<count;k++){const u={team:t,name:T.names[k],x:0,y:0,vx:0,vy:0,hp:HP0,alive:true,face:1,grounded:false,hurtT:0,walk:0};
       t.units.push(u);}
     teams.push(t);});
@@ -746,7 +747,7 @@ $('trows').innerHTML=TEAMS.map((t,i)=>`<div class="row"><span><span class="dot" 
   <select id="tm${i}"><option value="human"${i===0?' selected':''}>שחקן</option><option value="cpu"${i===1?' selected':''}>מחשב</option><option value="off"${i>1?' selected':''}>כבוי</option></select></div>`).join('');
 $('start').addEventListener('click',()=>{au();const cfg=TEAMS.map((_,i)=>$('tm'+i).value);
   if(cfg.filter(m=>m!=='off').length<2){banner('צריך לפחות שתי קבוצות','#ffb3b3');return;}
-  mapKind=$('umap').value;HP0=+$('uhp').value;TURN=+$('utime').value;newGame(cfg,+$('ucount').value);});
+  mapKind=$('umap').value;HP0=+$('uhp').value;AMMO_INF=$('uammo').value==='inf';TURN=+$('utime').value;newGame(cfg,+$('ucount').value);});
 $('again').addEventListener('click',()=>{$('over').classList.add('hide');$('menu').classList.remove('hide');
   ['top','left','right'].forEach(i=>$(i).classList.add('hide'));phase='menu';hint('');units=[];projs=[];crates=[];graves=[];mines=[];cur=null;genTerrain();});
 
