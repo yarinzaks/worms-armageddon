@@ -10,8 +10,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#123;font-family:Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.hud{position:fixed;direction:ltr;pointer-events:none;z-index:2}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;direction:ltr;pointer-events:none;z-index:2}
 #top{top:6px;left:8px;right:8px;display:flex;align-items:flex-start;gap:8px}
 #teams{display:flex;flex-direction:column;gap:3px;flex:0 0 auto;min-width:110px}
 .tb{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000}
@@ -33,7 +33,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#123;font-family:Rubik
 #right{right:12px;bottom:14px;display:flex;gap:10px;align-items:flex-end}
 #wbtn{width:auto;min-width:58px;border-radius:29px;padding:0 12px;gap:6px;font-size:22px}
 #wbtn small{font-size:12px;font-weight:700}
-#panel{position:fixed;z-index:4;right:10px;bottom:82px;direction:rtl;display:none;grid-template-columns:repeat(4,1fr);gap:6px;
+#panel{position:absolute;z-index:4;right:10px;bottom:82px;direction:rtl;display:none;grid-template-columns:repeat(4,1fr);gap:6px;
   background:rgba(15,22,40,.88);padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.25);max-width:calc(100vw - 20px)}
 #panel.open{display:grid}
 #panel button{pointer-events:auto;width:70px;height:62px;border-radius:10px;border:2px solid transparent;background:rgba(255,255,255,.1);
@@ -46,7 +46,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#123;font-family:Rubik
 #msg.show{opacity:1}
 #hint{left:0;right:0;bottom:84px;text-align:center;font-size:13px;font-weight:600;color:#fff;direction:rtl;
   text-shadow:0 1px 3px #000;opacity:.9}
-.ov{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(8,14,30,.55);
+.ov{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(8,14,30,.55);
   padding:10px;overflow:auto}
 .card{background:rgba(18,26,48,.94);color:#fff;border-radius:18px;padding:16px 20px;width:min(460px,100%);
   border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:center;max-height:100%;overflow:auto}
@@ -59,8 +59,6 @@ select{font:inherit;font-weight:600;padding:5px 8px;border-radius:8px;border:1px
   background:linear-gradient(#ffd54a,#ff9f1a);color:#3a2000;box-shadow:0 4px 0 #a35a00}
 .go:active{transform:translateY(3px);box-shadow:0 1px 0 #a35a00}
 .hide{display:none!important}
-@media (max-height:420px){.btn{width:50px;height:50px;font-size:21px}#panel{bottom:72px}#hint{bottom:70px}
-  .card{padding:10px 16px}.card h1{font-size:24px}.row{margin:3px 0;font-size:14px}}
 
 .btn{background:linear-gradient(rgba(70,88,140,.85),rgba(24,32,62,.9));border:2px solid rgba(255,255,255,.85);
   box-shadow:0 4px 0 rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.28);width:62px;height:62px}
@@ -79,10 +77,13 @@ select{font:inherit;font-weight:600;padding:5px 8px;border-radius:8px;border:1px
 #wind i{background:linear-gradient(#bfe6ff,#5fb4ff)}
 #msg{font-weight:900;font-size:30px;-webkit-text-stroke:1px rgba(0,0,0,.5)}
 #hint{display:inline-block;left:50%;right:auto;transform:translateX(-50%);background:rgba(10,16,34,.6);padding:5px 14px;border-radius:14px;white-space:nowrap}
-@media (max-height:420px){.btn{width:54px;height:54px}}
+#app{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.short .btn{width:54px;height:54px}.short #panel{bottom:72px}.short #hint{bottom:72px}
+.short .card{padding:10px 16px}.short .card h1{font-size:24px}.short .row{margin:3px 0;font-size:14px}.short .card p{margin:2px 0 6px;font-size:12px}
 </style>
 </head>
 <body>
+<div id="app">
 <canvas id="c"></canvas>
 
 <div id="top" class="hud hide">
@@ -105,7 +106,7 @@ select{font:inherit;font-weight:600;padding:5px 8px;border-radius:8px;border:1px
 <div id="menu" class="ov">
   <div class="card">
     <h1>בלגן בגבעות</h1>
-    <p>קרב ארטילריה בתורות. גררו אחורה ושחררו כדי לירות, שתי אצבעות להזזת המצלמה ולזום. מומלץ לסובב את הטלפון לרוחב.</p>
+    <p>קרב ארטילריה בתורות. גררו אחורה ושחררו כדי לירות, שתי אצבעות להזזת המצלמה ולזום. המשחק תמיד מוצג לרוחב: החזיקו את הטלפון בשכיבה.</p>
     <div id="trows"></div>
     <div class="row"><span>יצורים בכל קבוצה</span>
       <select id="ucount"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div>
@@ -116,6 +117,7 @@ select{font:inherit;font-weight:600;padding:5px 8px;border-radius:8px;border:1px
   <div class="card"><h1 id="otitle"></h1><p id="otext"></p><button class="go" id="again">משחק חדש</button></div>
 </div>
 
+</div>
 <script>
 'use strict';
 /* ====== constants & helpers ====== */
@@ -150,10 +152,12 @@ const THEMES=[
 
 /* ====== canvas / camera ====== */
 const cv=$('c'),ctx=cv.getContext('2d');
-let vw=1,vh=1,dpr=1;
+let vw=1,vh=1,dpr=1,rot=false;
+const PX=e=>rot?e.clientY:e.clientX,PY=e=>rot?window.innerWidth-e.clientX:e.clientY;
 const cam={x:W/2,y:H/2};let userZoom=1,camFree=0,shake=0;
 function zoom(){return Math.max(vw/W,Math.min(vw/640,vh/340)*userZoom);}
-function resize(){dpr=Math.min(2,window.devicePixelRatio||1);vw=window.innerWidth;vh=window.innerHeight;
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);const iw=window.innerWidth,ih=window.innerHeight,app=$('app');rot=ih>iw;vw=rot?ih:iw;vh=rot?iw:ih;
+  app.style.width=vw+'px';app.style.height=vh+'px';app.style.transform=rot?`translateX(${iw}px) rotate(90deg)`:'none';app.classList.toggle('short',vh<430);
   cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);}
 window.addEventListener('resize',resize);resize();
 function clampCam(){const z=zoom(),hw=vw/z/2,hh=vh/z/2;
@@ -269,7 +273,7 @@ function newGame(cfg,count){
 
 function banner(txt,col){const m=$('msg');m.textContent=txt;m.style.color=col||'#fff';m.classList.add('show');
   clearTimeout(banner.t);banner.t=setTimeout(()=>m.classList.remove('show'),1800);}
-function hint(txt){const h=$('hint');if(!txt){h.classList.add('hide');return;}h.textContent=txt;h.classList.remove('hide');}
+function hint(txt){const h=$('hint');if(!txt){h.classList.add('hide');return;}h.textContent=txt;h.classList.remove('hide');clearTimeout(hint.t);hint.t=setTimeout(()=>h.classList.add('hide'),4500);}
 
 function startTurn(){
   const alive=teams.filter(teamAlive);
@@ -640,16 +644,16 @@ function updateHUD(force){
 function canAct(){return phase==='play'&&cur&&!cur.team.cpu;}
 const ptrs=new Map();let drag=null,pinch=null;
 cv.addEventListener('pointerdown',e=>{au();$('panel').classList.remove('open');try{cv.setPointerCapture(e.pointerId);}catch(_){}
-  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  ptrs.set(e.pointerId,{x:PX(e),y:PY(e)});
   if(ptrs.size===1){const m=canAct()&&!fired?WPN[cur.team.w].mode:'';
-    drag={sx:e.clientX,sy:e.clientY,moved:false,mode:(m==='aim'||m==='dir')&&e.button!==2?'aim':'pan',cx:cam.x,cy:cam.y};}
+    drag={sx:PX(e),sy:PY(e),moved:false,mode:(m==='aim'||m==='dir')&&e.button!==2?'aim':'pan',cx:cam.x,cy:cam.y};}
   else if(ptrs.size===2){drag=null;aim.active=false;const[a,b]=[...ptrs.values()];
     pinch={d:hyp(a.x-b.x,a.y-b.y)||1,z:userZoom,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,cx:cam.x,cy:cam.y};}});
-cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;
+cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;p.x=PX(e);p.y=PY(e);
   if(pinch&&ptrs.size>=2){const[a,b]=[...ptrs.values()],d=hyp(a.x-b.x,a.y-b.y)||1;
     userZoom=clamp(pinch.z*d/pinch.d,.45,2.6);const z=zoom();
     cam.x=pinch.cx-((a.x+b.x)/2-pinch.mx)/z;cam.y=pinch.cy-((a.y+b.y)/2-pinch.my)/z;camFree=240;clampCam();return;}
-  if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy,len=hyp(dx,dy);if(len>10)drag.moved=true;
+  if(!drag)return;const dx=PX(e)-drag.sx,dy=PY(e)-drag.sy,len=hyp(dx,dy);if(len>10)drag.moved=true;
   if(!drag.moved)return;
   if(drag.mode==='aim'){if(!canAct()||fired){aim.active=false;return;}
     aim.active=true;aim.angle=Math.atan2(-dy,-dx);aim.power=clamp((len-10)/(Math.min(vw,vh)*.42),0,1);cur.face=Math.cos(aim.angle)>=0?1:-1;}
@@ -657,7 +661,7 @@ cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return
 function pup(e){if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
   if(!drag)return;const d=drag;drag=null;
   if(e.type==='pointercancel'){aim.active=false;return;}
-  if(!d.moved){if(canAct()&&!fired){const w=toWorld(e.clientX,e.clientY);tapTarget(w.x,w.y);}}
+  if(!d.moved){if(canAct()&&!fired){const w=toWorld(PX(e),PY(e));tapTarget(w.x,w.y);}}
   else if(d.mode==='aim'&&aim.active){aim.active=false;if(canAct()&&(aim.power>.06||WPN[cur.team.w].mode==='dir'))fire(aim.angle,aim.power);}}
 cv.addEventListener('pointerup',pup);cv.addEventListener('pointercancel',pup);
 cv.addEventListener('contextmenu',e=>e.preventDefault());
@@ -698,7 +702,7 @@ function loop(now){let dt=now-last;last=now;if(dt>100)dt=100;acc+=dt;let n=0;
   while(acc>=16.667&&n<4){step();acc-=16.667;n++;}if(n===4)acc=0;
   render();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
-window.__game={get s(){return{phase,cur,units,teams,projs,timer,fired,wind};},step};
+window.__game={get s(){return{phase,cur,units,teams,projs,timer,fired,wind,cam,z:zoom(),vw,vh,parts};},step,set wind(v){wind=v;}};
 </script>
 </body>
 </html>
